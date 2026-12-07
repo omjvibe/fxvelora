@@ -1,79 +1,85 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* FXVelora — Brand identity (Deep Navy #00153a + Institutional Green #027801) */
+/* FXVelora — Elevated Obsidian Bento & Institutional Brand Identity */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.16 0.03 255);
+  --background: oklch(0.975 0.004 250);
+  --foreground: oklch(0.14 0.025 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.03 255);
+  --card-foreground: oklch(0.14 0.025 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.03 255);
+  --popover-foreground: oklch(0.14 0.025 255);
   --primary: oklch(0.49 0.17 143);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.015 245);
-  --secondary-foreground: oklch(0.22 0.06 255);
-  --muted: oklch(0.96 0.005 245);
+  --secondary: oklch(0.945 0.012 245);
+  --secondary-foreground: oklch(0.2 0.05 255);
+  --muted: oklch(0.95 0.006 245);
   --muted-foreground: oklch(0.48 0.02 250);
   --accent: oklch(0.56 0.18 145);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.008 245);
-  --input: oklch(0.9 0.008 245);
+  --border: oklch(0.905 0.008 245);
+  --input: oklch(0.905 0.008 245);
   --ring: oklch(0.49 0.17 143);
   --chart-1: oklch(0.49 0.17 143);
   --chart-2: oklch(0.25 0.09 255);
-  --chart-3: oklch(0.62 0.16 150);
-  --chart-4: oklch(0.72 0.14 135);
-  --chart-5: oklch(0.40 0.12 245);
-  --radius: 0.125rem;
-  --sidebar: oklch(0.98 0.004 245);
+  --chart-3: oklch(0.76 0.12 180);
+  --chart-4: oklch(0.82 0.14 85);
+  --chart-5: oklch(0.42 0.12 245);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.99 0.003 245);
   --sidebar-foreground: oklch(0.16 0.03 255);
   --sidebar-primary: oklch(0.49 0.17 143);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.95 0.02 145);
-  --sidebar-accent-foreground: oklch(0.22 0.06 255);
-  --sidebar-border: oklch(0.9 0.008 245);
+  --sidebar-accent: oklch(0.945 0.02 145);
+  --sidebar-accent-foreground: oklch(0.2 0.05 255);
+  --sidebar-border: oklch(0.91 0.008 245);
   --sidebar-ring: oklch(0.49 0.17 143);
+
+  /* FXVelora Bento Accents */
+  --bento-mint: #53d6c9;
+  --bento-emerald: #4ade80;
+  --bento-amber: #eac15a;
+  --bento-obsidian: #0b0c10;
 }
 
 .dark {
-  --background: oklch(0.13 0.02 255);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.16 0.022 255);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.16 0.022 255);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.64 0.19 145);
-  --primary-foreground: oklch(0.12 0.02 255);
-  --secondary: oklch(0.22 0.03 255);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.22 0.02 255);
-  --muted-foreground: oklch(0.68 0.02 245);
-  --accent: oklch(0.58 0.18 145);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.48 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.24 0.02 255);
-  --input: oklch(0.24 0.02 255);
-  --ring: oklch(0.64 0.19 145);
-  --chart-1: oklch(0.64 0.19 145);
-  --chart-2: oklch(0.52 0.14 250);
-  --chart-3: oklch(0.75 0.15 150);
-  --chart-4: oklch(0.48 0.15 140);
-  --chart-5: oklch(0.62 0.14 220);
-  --sidebar: oklch(0.15 0.022 255);
-  --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.64 0.19 145);
-  --sidebar-primary-foreground: oklch(0.12 0.02 255);
-  --sidebar-accent: oklch(0.22 0.03 255);
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-  --sidebar-border: oklch(0.24 0.02 255);
-  --sidebar-ring: oklch(0.64 0.19 145);
+  --background: #08090c;
+  --foreground: #f4f5f7;
+  --card: #111318;
+  --card-foreground: #f4f5f7;
+  --popover: #13151b;
+  --popover-foreground: #f4f5f7;
+  --primary: #22c55e;
+  --primary-foreground: #051409;
+  --secondary: #1a1d24;
+  --secondary-foreground: #f4f5f7;
+  --muted: #181b22;
+  --muted-foreground: #8f96a3;
+  --accent: #10b981;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #22c55e;
+  --chart-1: #4ade80;
+  --chart-2: #53d6c9;
+  --chart-3: #eac15a;
+  --chart-4: #38bdf8;
+  --chart-5: #818cf8;
+  --sidebar: #0b0c10;
+  --sidebar-foreground: #f4f5f7;
+  --sidebar-primary: #22c55e;
+  --sidebar-primary-foreground: #051409;
+  --sidebar-accent: #181a20;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #22c55e;
 }
 
 @theme inline {
@@ -107,7 +113,7 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -123,7 +129,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
 }
 
@@ -131,8 +137,80 @@
   font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif;
 }
 
+/* Bento & Obsidian Surfaces + Micro-Interactions */
+.bento-card {
+  @apply rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/30;
+}
+
+.bento-press {
+  @apply transition-all duration-200 ease-out active:scale-[0.97];
+}
+
+.bento-obsidian {
+  background: radial-gradient(120% 120% at 85% 10%, rgba(2, 120, 1, 0.16) 0%, rgba(11, 12, 16, 0.98) 55%, #07080b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-obsidian:hover {
+  border-color: rgba(74, 222, 128, 0.28);
+  box-shadow: 0 20px 40px -20px rgba(2, 120, 1, 0.28);
+}
+
+.bento-tile-mint {
+  background: linear-gradient(135deg, #5be0d2 0%, #3bc4b6 100%);
+  color: #071316;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.bento-tile-mint:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(91, 224, 210, 0.45);
+}
+
+.bento-tile-emerald {
+  background: linear-gradient(135deg, #5ae88a 0%, #34cc68 100%);
+  color: #06160b;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.bento-tile-emerald:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(90, 232, 138, 0.45);
+}
+
+.bento-tile-amber {
+  background: linear-gradient(135deg, #f3cd67 0%, #dfb244 100%);
+  color: #171204;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.bento-tile-amber:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(243, 205, 103, 0.45);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+.pulse-live-dot {
+  animation: pulse-ring 2.2s infinite;
+}
+
 /* ========================================================= */
-/* Google Translate Navbar Dropdown Architectural Styling     */
+/* Google Translate Navbar Dropdown Pill Styling             */
 /* ========================================================= */
 .gtranslate_wrapper {
   display: inline-flex;
@@ -146,15 +224,15 @@
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
-  height: 32px;
-  padding: 0 22px 0 9px;
+  height: 34px;
+  padding: 0 26px 0 12px;
   background-color: transparent;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right 6px center;
+  background-position: right 9px center;
   background-size: 11px;
-  border: 1px solid rgba(156, 163, 175, 0.4);
-  border-radius: 0px;
+  border: 1px solid rgba(156, 163, 175, 0.35);
+  border-radius: 9999px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 11px;
   font-weight: 600;
@@ -169,8 +247,8 @@
 .dark .gtranslate_wrapper select,
 .dark .gtranslate_wrapper .gt_selector {
   color: #f3f4f6;
-  border-color: rgba(255, 255, 255, 0.15);
-  background-color: #0c1017;
+  border-color: rgba(255, 255, 255, 0.14);
+  background-color: #12141a;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
 }
 
@@ -196,7 +274,7 @@
 
 .dark .gtranslate_wrapper select option,
 .dark .gtranslate_wrapper .gt_selector option {
-  background-color: #0c1017;
+  background-color: #12141a;
   color: #f3f4f6;
 }
 

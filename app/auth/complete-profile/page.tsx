@@ -96,8 +96,8 @@ export default function CompleteProfilePage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4 sm:p-8">
-      <div className="w-full max-w-md">
-        <Card className="shadow-xl">
+      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <Card className="rounded-3xl border-border/80 shadow-2xl">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold">Complete Your Profile</CardTitle>
             <CardDescription>We just need a few more details to get you started</CardDescription>
@@ -162,7 +162,7 @@ export default function CompleteProfilePage() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
+              <Button type="submit" className="w-full h-11 rounded-full font-semibold bento-press" disabled={isSubmitting}>
                 {isSubmitting ? "Saving..." : "Start Trading"}
               </Button>
             </form>

@@ -63,6 +63,7 @@ export default function HomePage() {
             alt="FXVelora Skyscraper Financial Architecture"
             className="w-full h-full object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-white/40 dark:from-[#08090c]/95 dark:via-[#08090c]/80 dark:to-[#08090c]/45" />
         </div>
 
         {/* Left Vertical Architectural Rail */}
@@ -118,27 +119,20 @@ export default function HomePage() {
                 Access institutional-grade copy trading, elite signals, and high-yield investment packages. Claim your $10 registration bonus and start growing your wealth today.
               </p>
 
-              {/* Minimalist Action Links */}
-              <div className="flex flex-wrap items-center gap-6 pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
                   href="/auth/signup"
-                  className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-gray-950 dark:text-white hover:text-[#027801] transition-colors group"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#027801] hover:bg-[#025e01] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group"
                 >
-                  <span className="border-b border-transparent group-hover:border-[#027801] pb-0.5">
-                    Claim $10 Bonus & Signup
-                  </span>
+                  <span>Claim $10 Bonus &amp; Signup</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
 
-                <span className="text-gray-300 dark:text-white/20">|</span>
-
                 <a
                   href="#tutorial"
-                  className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-gray-600 dark:text-gray-400 hover:text-gray-950 dark:hover:text-white transition-colors group"
+                  className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-white/20 bg-white/70 dark:bg-white/5 backdrop-blur-md px-5 py-3 text-sm font-semibold tracking-wide text-gray-800 dark:text-gray-200 hover:border-[#027801] dark:hover:border-emerald-400 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 group"
                 >
-                  <span className="border-b border-transparent group-hover:border-current pb-0.5">
-                    Watch Tutorial
-                  </span>
+                  <span>Watch Tutorial</span>
                   <Play className="h-3.5 w-3.5 fill-current transition-transform group-hover:scale-110" />
                 </a>
               </div>
@@ -146,13 +140,13 @@ export default function HomePage() {
           </ScrollReveal>
         </div>
 
-        {/* Bottom-Right Floating Service Card (Solid Slate Card from reference, adaptive for light/dark) */}
-        <div className="hidden lg:block absolute bottom-12 right-8 lg:right-16 z-20 w-80 bg-white/95 dark:bg-[#131a27] border border-gray-200 dark:border-white/10 p-6 text-left shadow-sm dark:shadow-none">
-          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#027801] mb-4 font-bold flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#027801] inline-block" />
+        {/* Bottom-Right Floating Obsidian Bento Card */}
+        <div className="hidden lg:block absolute bottom-12 right-8 lg:right-16 z-20 w-80 bento-obsidian rounded-3xl p-6 text-left text-white shadow-2xl">
+          <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-emerald-400 mb-4 font-bold flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-live-dot inline-block" />
             Core Capabilities
           </div>
-          <ul className="space-y-3 text-xs text-gray-700 dark:text-gray-300 font-medium">
+          <ul className="space-y-3 text-xs text-white/80 font-medium">
             <li className="flex items-center gap-2.5">
               <span className="h-1.5 w-1.5 rounded-full bg-gray-400 shrink-0" />
               <span>Institutional copy trading</span>
@@ -291,13 +285,13 @@ export default function HomePage() {
               return (
                 <ScrollReveal key={index} animation="slide-up" delay={index * 100}>
                   <div
-                    className={`relative flex flex-col justify-between p-6 border transition-all ${isFeatured
-                      ? "border-[#027801] bg-emerald-50/40 dark:bg-[#121825]"
-                      : "border-gray-200 bg-white hover:border-gray-400 dark:border-white/10 dark:bg-[#0e131d] dark:hover:border-white/30"
+                    className={`relative flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${isFeatured
+                      ? "border-[#027801] bg-emerald-50/50 dark:bg-[#121821] shadow-md"
+                      : "border-gray-200 bg-white hover:border-gray-300 dark:border-white/10 dark:bg-[#111318] dark:hover:border-white/25"
                       }`}
                   >
                     {isFeatured && (
-                      <div className="absolute top-0 right-0 bg-[#027801] text-white text-[9px] font-mono font-bold uppercase tracking-widest py-1 px-3">
+                      <div className="absolute top-3 right-3 rounded-full bg-[#027801] text-white text-[9px] font-mono font-bold uppercase tracking-widest py-1 px-3">
                         Most Popular
                       </div>
                     )}
@@ -350,9 +344,9 @@ export default function HomePage() {
 
                     <button
                       type="button"
-                      className={`w-full py-3 text-xs font-mono uppercase tracking-wider transition-colors ${isFeatured
-                        ? "bg-[#027801] hover:bg-[#025e01] text-white font-bold"
-                        : "border border-gray-300 hover:border-gray-900 text-gray-900 hover:bg-gray-100 dark:border-white/20 dark:hover:border-white dark:text-white dark:hover:bg-white/5"
+                      className={`w-full py-3 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 active:scale-95 ${isFeatured
+                        ? "bg-[#027801] hover:bg-[#025e01] text-white font-bold shadow-sm"
+                        : "border border-gray-300 hover:border-[#027801] text-gray-900 hover:bg-emerald-50 dark:border-white/20 dark:hover:border-emerald-400 dark:text-white dark:hover:bg-white/5"
                         }`}
                       onClick={() => {
                         setCalcPlanIndex(index);
@@ -371,7 +365,7 @@ export default function HomePage() {
 
           {/* Flat Matte ROI Calculator (No Blur, No Heavy Shadow) */}
           <ScrollReveal animation="slide-up" delay={150}>
-            <div id="calculator" className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0e131d] p-8 md:p-10">
+            <div id="calculator" className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#111318] p-8 md:p-10 shadow-sm">
               <div className="flex items-center gap-3 mb-8 pb-4 border-b border-gray-200 dark:border-white/10">
                 <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#027801] font-bold">
                   CALCULATOR
@@ -399,9 +393,9 @@ export default function HomePage() {
                               setCalcAmount(p.min);
                             }
                           }}
-                          className={`p-3 text-xs font-mono uppercase tracking-wider text-left border transition-colors ${calcPlanIndex === idx
-                            ? "bg-[#027801] border-[#027801] text-white font-bold"
-                            : "bg-gray-50 border-gray-200 text-gray-700 hover:border-gray-400 dark:bg-[#121825] dark:border-white/10 dark:hover:border-white/30 dark:text-gray-300"
+                          className={`p-3 rounded-xl text-xs font-mono uppercase tracking-wider text-left border transition-all duration-200 active:scale-95 ${calcPlanIndex === idx
+                            ? "bg-[#027801] border-[#027801] text-white font-bold shadow-sm"
+                            : "bg-gray-50 border-gray-200 text-gray-700 hover:border-gray-400 dark:bg-[#161922] dark:border-white/10 dark:hover:border-white/30 dark:text-gray-300"
                             }`}
                         >
                           {p.name}
@@ -423,7 +417,7 @@ export default function HomePage() {
                         min={activePlan.min}
                         max={activePlan.max}
                         onChange={(e) => setCalcAmount(parseFloat(e.target.value) || 0)}
-                        className="pl-8 h-12 text-base font-mono bg-gray-50 border-gray-200 text-gray-950 focus:border-[#027801] dark:bg-[#121825] dark:border-white/10 rounded-none dark:text-white"
+                        className="pl-8 h-12 text-base font-mono bg-gray-50 border-gray-200 text-gray-950 focus:border-[#027801] dark:bg-[#121825] dark:border-white/10 rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:text-white"
                       />
                     </div>
                     <p className="text-[11px] font-mono text-gray-500 dark:text-gray-400 mt-2">
@@ -433,38 +427,38 @@ export default function HomePage() {
                 </div>
 
                 {/* Calculations Dashboard View */}
-                <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#121825] p-6 flex flex-col justify-between">
+                <div className="bento-obsidian rounded-2xl p-6 flex flex-col justify-between text-white">
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-200 dark:border-white/10 text-xs font-mono">
-                      <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Portfolio</span>
-                      <span className="font-bold text-gray-950 dark:text-white">{activePlan.name}</span>
+                    <div className="flex justify-between items-center pb-3 border-b border-white/10 text-xs font-mono">
+                      <span className="text-white/60 uppercase tracking-wider">Portfolio</span>
+                      <span className="font-bold text-white">{activePlan.name}</span>
                     </div>
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-200 dark:border-white/10 text-xs font-mono">
-                      <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Interest Rate</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">{activePlan.dailyReturn}% Daily</span>
+                    <div className="flex justify-between items-center pb-3 border-b border-white/10 text-xs font-mono">
+                      <span className="text-white/60 uppercase tracking-wider">Interest Rate</span>
+                      <span className="font-bold text-emerald-400">{activePlan.dailyReturn}% Daily</span>
                     </div>
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-200 dark:border-white/10 text-xs font-mono">
-                      <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Daily Profit</span>
-                      <span className="font-bold text-gray-950 dark:text-white">${dailyProfit}</span>
+                    <div className="flex justify-between items-center pb-3 border-b border-white/10 text-xs font-mono">
+                      <span className="text-white/60 uppercase tracking-wider">Daily Profit</span>
+                      <span className="font-bold text-white">${dailyProfit}</span>
                     </div>
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-200 dark:border-white/10 text-xs font-mono">
-                      <span className="text-gray-500 dark:text-gray-400 uppercase tracking-wider">Total Return (ROI)</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">+{totalReturnPercent}%</span>
+                    <div className="flex justify-between items-center pb-3 border-b border-white/10 text-xs font-mono">
+                      <span className="text-white/60 uppercase tracking-wider">Total Return (ROI)</span>
+                      <span className="font-bold text-emerald-400">+{totalReturnPercent}%</span>
                     </div>
                     <div className="flex justify-between items-center pt-2">
-                      <span className="text-xs font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400">Net Profit</span>
-                      <span className="font-editorial text-3xl font-normal text-gray-950 dark:text-white">${totalProfit}</span>
+                      <span className="text-xs font-mono uppercase tracking-wider text-white/60">Net Profit</span>
+                      <span className="font-editorial text-3xl font-normal text-white">${totalProfit}</span>
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div>
-                      <span className="text-[10px] font-mono text-gray-500 dark:text-gray-400 uppercase tracking-widest block">Total Payout</span>
-                      <span className="font-editorial text-3xl font-normal text-[#027801]">${totalPayout}</span>
+                      <span className="text-[10px] font-mono text-white/60 uppercase tracking-widest block">Total Payout</span>
+                      <span className="font-editorial text-3xl font-normal text-emerald-400">${totalPayout}</span>
                     </div>
                     <Button
                       size="lg"
-                      className="w-full sm:w-auto h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-none shadow-none"
+                      className="w-full sm:w-auto h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-full shadow-sm transition-all duration-200 active:scale-95"
                       asChild
                     >
                       <Link href={`/auth/signup?plan=${calcPlanIndex}&amount=${calcAmount}`}>
@@ -518,7 +512,7 @@ export default function HomePage() {
                   ].map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 px-3 py-1.5 border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] text-xs font-mono text-gray-800 dark:text-gray-300"
+                      className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111318] text-xs font-mono text-gray-800 dark:text-gray-300 transition-transform duration-200 hover:-translate-y-0.5"
                     >
                       <img
                         src={`https://img.logo.dev/${item.domain}?token=live_6a1a28fd-6420-4492-aeb0-b297461d9de2`}
@@ -547,7 +541,7 @@ export default function HomePage() {
                 <div className="pt-4">
                   <Button
                     size="lg"
-                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-none shadow-none"
+                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-full shadow-sm transition-all duration-200 active:scale-95"
                     asChild
                   >
                     <Link href="/auth/signup">
@@ -560,7 +554,7 @@ export default function HomePage() {
 
             <div className="relative">
               <ScrollReveal animation="slide-left" duration={700}>
-                <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] overflow-hidden">
+                <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111318] overflow-hidden shadow-sm transition-transform duration-300 hover:-translate-y-1">
                   <img
                     src="/image/stocks_marketing.png"
                     alt="Corporate Stock Investment Platform Interface"
@@ -590,7 +584,7 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <div className="relative order-2 lg:order-1">
               <ScrollReveal animation="slide-right" duration={700}>
-                <div className="border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0e131d] overflow-hidden">
+                <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#111318] overflow-hidden shadow-sm transition-transform duration-300 hover:-translate-y-1">
                   <img
                     src="/image/servers_marketing.png"
                     alt="Supercomputer Compute Cluster Data Center"
@@ -642,7 +636,7 @@ export default function HomePage() {
                 <div className="pt-4">
                   <Button
                     size="lg"
-                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-none shadow-none"
+                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-full shadow-sm transition-all duration-200 active:scale-95"
                     asChild
                   >
                     <Link href="/auth/signup">
@@ -700,7 +694,7 @@ export default function HomePage() {
                 <div className="pt-4">
                   <Button
                     size="lg"
-                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-none shadow-none"
+                    className="h-12 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-full shadow-sm transition-all duration-200 active:scale-95"
                     asChild
                   >
                     <Link href="/auth/signup">
@@ -713,13 +707,13 @@ export default function HomePage() {
 
             <div className="relative">
               <ScrollReveal animation="slide-left" duration={700}>
-                <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-gray-200 dark:border-white/10 pb-4">
+                <div className="bento-obsidian rounded-3xl p-6 space-y-4 text-white">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
                     <div>
-                      <div className="text-[10px] font-mono text-[#027801] uppercase tracking-wider">Spotlight Portfolio</div>
-                      <div className="font-editorial text-xl font-normal text-gray-950 dark:text-white">AI Infrastructure Stack</div>
+                      <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">Spotlight Portfolio</div>
+                      <div className="font-editorial text-xl font-normal text-white">AI Infrastructure Stack</div>
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-2 py-1">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 border border-emerald-400/30 rounded-full px-2.5 py-1">
                       22.5% Target APY
                     </span>
                   </div>
@@ -732,14 +726,14 @@ export default function HomePage() {
                       { name: "Arista 800G Switches", weight: "15%" },
                       { name: "Constellation Nuclear", weight: "15%" },
                     ].map((asset, i) => (
-                      <div key={i} className="flex justify-between items-center p-2.5 bg-white dark:bg-[#121825] border border-gray-200 dark:border-white/5">
-                        <span className="text-gray-800 dark:text-gray-300">{asset.name}</span>
-                        <span className="text-[#027801] font-bold">{asset.weight}</span>
+                      <div key={i} className="flex justify-between items-center p-2.5 rounded-xl bg-white/5 border border-white/10">
+                        <span className="text-white/85">{asset.name}</span>
+                        <span className="text-emerald-400 font-bold">{asset.weight}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-3 bg-white dark:bg-[#121825] border-l-2 border-[#027801] text-xs text-gray-600 dark:text-gray-400 italic">
+                  <div className="p-3 rounded-xl bg-white/5 border-l-2 border-emerald-400 text-xs text-white/70 italic">
                     "AI compute demand requires unprecedented physical energy, optical networking, and liquid cooling hardware."
                   </div>
                 </div>
@@ -776,7 +770,7 @@ export default function HomePage() {
           </ScrollReveal>
 
           <ScrollReveal animation="slide-up" delay={200} duration={700}>
-            <div className="max-w-4xl mx-auto border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0e131d] overflow-hidden">
+            <div className="max-w-4xl mx-auto rounded-3xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#111318] overflow-hidden shadow-lg">
               <div className="aspect-video w-full bg-black relative group">
                 {isPlaying ? (
                   <iframe
@@ -796,7 +790,7 @@ export default function HomePage() {
                     <div className="absolute inset-0 flex items-center justify-center">
                       <button
                         onClick={() => setIsPlaying(true)}
-                        className="h-20 w-20 bg-[#027801] hover:bg-[#025e01] text-white flex items-center justify-center transition-transform hover:scale-105"
+                        className="h-20 w-20 rounded-full bg-[#027801] hover:bg-[#025e01] text-white flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 shadow-2xl"
                         aria-label="Play Tutorial Video"
                       >
                         <Play className="h-8 w-8 fill-white ml-1" />
@@ -818,7 +812,7 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <div className="relative order-2 lg:order-1">
               <ScrollReveal animation="slide-right" duration={700}>
-                <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] p-6 max-w-lg mx-auto">
+                <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111318] p-6 max-w-lg mx-auto shadow-sm">
                   <div className="flex justify-between items-center mb-4 pb-3 border-b border-gray-200 dark:border-white/10">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 dark:text-gray-400">Official Certificate</span>
                     <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 px-2 py-0.5">
@@ -930,7 +924,7 @@ export default function HomePage() {
                     { title: "2FA Protection", description: "Multi-factor authentication on all withdrawals." },
                     { title: "24/7 Monitoring", description: "Automated real-time anomaly detection." },
                   ].map((item, index) => (
-                    <div key={index} className="p-4 border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0e131d]">
+                    <div key={index} className="p-4 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#111318] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                       <h4 className="font-mono text-xs uppercase tracking-wider text-gray-950 dark:text-white font-bold">{item.title}</h4>
                       <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{item.description}</p>
                     </div>
@@ -941,7 +935,7 @@ export default function HomePage() {
 
             <div className="relative">
               <ScrollReveal animation="slide-left" duration={700}>
-                <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] overflow-hidden">
+                <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111318] overflow-hidden shadow-sm transition-transform duration-300 hover:-translate-y-1">
                   <img
                     src="/image/pexels-n-voitkevich-6120214.jpg"
                     alt="Security Vault Integrity"
@@ -981,7 +975,7 @@ export default function HomePage() {
           </ScrollReveal>
 
           <ScrollReveal animation="slide-up" delay={150}>
-            <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] overflow-hidden">
+            <div className="rounded-3xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111318] overflow-hidden shadow-sm">
               <div className="aspect-[16/9] w-full">
                 <iframe
                   src="https://s.tradingview.com/embed-widget/market-overview/?locale=en#%7B%22colorTheme%22%3A%22dark%22%2C%22dateRange%22%3A%2212M%22%2C%22showChart%22%3Atrue%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22largeChartUrl%22%3A%22%22%2C%22isTransparent%22%3Afalse%2C%22showSymbolLogo%22%3Atrue%2C%22showFloatingTooltip%22%3Afalse%2C%22plotLineColorGrowing%22%3A%22rgba(41%2C%20191%2C%2099%2C%201)%22%2C%22plotLineColorFalling%22%3A%22rgba(241%2C%2096%2C%2082%2C%201)%22%2C%22gridLineColor%22%3A%22rgba(240%2C%20243%2C%20250%2C%200)%22%2C%22scaleFontColor%22%3A%22rgba(120%2C%20123%2C%20134%2C%201)%22%2C%22belowLineFillColorGrowing%22%3A%22rgba(41%2C%20191%2C%2099%2C%200.12)%22%2C%22belowLineFillColorFalling%22%3A%22rgba(241%2C%2096%2C%2082%2C%200.12)%22%2C%22belowLineFillColorGrowingBottom%22%3A%22rgba(41%2C%20191%2C%2099%2C%200)%22%2C%22belowLineFillColorFallingBottom%22%3A%22rgba(241%2C%2096%2C%2082%2C%200)%22%2C%22symbolActiveColor%22%3A%22rgba(41%2C%2098%2C%20255%2C%200.12)%22%2C%22tabs%22%3A%5B%7B%22title%22%3A%22Forex%22%2C%22symbols%22%3A%5B%7B%22s%22%3A%22FX%3AEURUSD%22%7D%2C%7B%22s%22%3A%22FX%3AGBPUSD%22%7D%2C%7B%22s%22%3A%22FX%3AUSDJPY%22%7D%2C%7B%22s%22%3A%22FX%3AAUDUSD%22%7D%5D%7D%2C%7B%22title%22%3A%22Crypto%22%2C%22symbols%22%3A%5B%7B%22s%22%3A%22BINANCE%3ABTCUSDT%22%7D%2C%7B%22s%22%3A%22BINANCE%3AETHUSDT%22%7D%2C%7B%22s%22%3A%22BINANCE%3ASOLUSDT%22%7D%5D%7D%5D%7D"
@@ -1020,7 +1014,7 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-200 dark:divide-white/10 border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0e131d]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 title: "Phone Support",
@@ -1052,7 +1046,7 @@ export default function HomePage() {
               }
             ].map((item, idx) => (
               <ScrollReveal key={idx} animation="slide-up" delay={idx * 100} duration={500}>
-                <div className="p-8 text-left flex flex-col justify-between h-full group hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors">
+                <div className="p-7 rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#111318] text-left flex flex-col justify-between h-full group hover:-translate-y-1 hover:shadow-lg hover:border-[#027801]/40 transition-all duration-300">
                   <div>
                     <div className="text-[10px] font-mono uppercase tracking-wider text-[#027801] mb-4">
                       Channel 0{idx + 1}
@@ -1084,30 +1078,30 @@ export default function HomePage() {
       <section className="py-24 bg-white dark:bg-[#080b11]">
         <div className="container mx-auto px-4">
           <ScrollReveal animation="slide-up" duration={700}>
-            <div className="border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0e131d] p-10 md:p-16 text-left relative overflow-hidden">
+            <div className="bento-obsidian rounded-3xl p-10 md:p-16 text-left relative overflow-hidden text-white">
               <div className="max-w-2xl relative z-10">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#027801] font-bold">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-400 font-bold">
                     13
                   </span>
-                  <div className="w-8 h-[1px] bg-gray-300 dark:bg-white/20" />
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                  <div className="w-8 h-[1px] bg-white/20" />
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-white/60">
                     Get Started
                   </span>
                 </div>
 
-                <h2 className="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal text-gray-950 dark:text-white tracking-tight leading-tight mb-4">
+                <h2 className="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal text-white tracking-tight leading-tight mb-4">
                   Ready to Start Your Investment Journey?
                 </h2>
-                <div className="w-14 h-[2px] bg-[#027801] mb-6" />
+                <div className="w-14 h-[2px] bg-emerald-400 mb-6" />
 
-                <p className="text-sm sm:text-base leading-relaxed text-gray-700 dark:text-gray-300 mb-8 max-w-xl">
+                <p className="text-sm sm:text-base leading-relaxed text-white/75 mb-8 max-w-xl">
                   Sign up today, secure your $10 free account registration bonus instantly, and start building high-yield portfolios with FXVelora.
                 </p>
 
                 <Button
                   size="lg"
-                  className="h-14 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-none shadow-none"
+                  className="h-14 px-8 text-xs font-mono uppercase tracking-wider font-bold bg-[#027801] hover:bg-[#025e01] text-white rounded-full shadow-sm transition-all duration-200 active:scale-95"
                   asChild
                 >
                   <Link href="/auth/signup">

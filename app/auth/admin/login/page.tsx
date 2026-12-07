@@ -61,27 +61,35 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left Side - Image (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 relative">
+      {/* Left Side - Obsidian Bento Visual (hidden on mobile) */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[#08090c]">
         <img
           src="/image/pexels-michael-steinberg-95604-318820.jpg"
-          alt="Admin"
-          className="absolute inset-0 h-full w-full object-cover"
+          alt="FXVelora Admin"
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
-        <div className="relative z-10 flex flex-col justify-center p-12">
-          <div className="h-16 w-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
-            <Shield className="h-8 w-8 text-primary" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#08090c]/95 via-[#08090c]/85 to-[#00153a]/40" />
+        <div className="relative z-10 flex flex-col justify-between p-12 text-white w-full">
+          <Link href="/" className="inline-flex items-center gap-3 w-fit">
+            <img src="/logo.png" alt="FXVelora" className="h-9 w-auto bg-white/95 px-3 py-1 rounded-xl" />
+          </Link>
+
+          <div className="bento-obsidian rounded-3xl p-8 max-w-md space-y-4">
+            <div className="h-12 w-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
+              <Shield className="h-6 w-6 text-emerald-400" />
+            </div>
+            <h1 className="font-editorial text-4xl font-normal text-white">Admin Portal</h1>
+            <p className="text-sm leading-relaxed text-white/70">
+              Secure access to the FXVelora administration dashboard. Manage users, transactions, trades, and system settings.
+            </p>
           </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">Admin Portal</h1>
-          <p className="text-lg text-muted-foreground max-w-md">
-            Secure access to the FXVelora administration dashboard. Manage users, transactions, and system settings.
-          </p>
+
+          <p className="text-xs font-mono text-white/40">fxvelora.com &middot; Encrypted Administrative Session</p>
         </div>
       </div>
 
       {/* Right Side - Form */}
-      <div className="w-full lg:w-1/2 flex flex-col relative">
+      <div className="w-full lg:w-1/2 flex flex-col relative bg-background">
         {/* Mobile background blur */}
         <div className="absolute inset-0 lg:hidden -z-10">
           <img
@@ -92,17 +100,17 @@ export default function AdminLoginPage() {
           <div className="absolute inset-0 bg-background/95 backdrop-blur-sm" />
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
+        <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="w-full max-w-md">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:text-foreground hover:border-primary/40"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               Back to Home
             </Link>
 
-            <Card className="shadow-xl">
+            <Card className="rounded-3xl border-border/80 shadow-2xl backdrop-blur-xl">
               <CardHeader className="space-y-1">
                 <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                   <Shield className="h-6 w-6 text-primary" />
@@ -143,7 +151,7 @@ export default function AdminLoginPage() {
                     />
                   </div>
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button type="submit" className="w-full" disabled={isLoading}>
+                  <Button type="submit" className="w-full h-11 rounded-full font-semibold bento-press" disabled={isLoading}>
                     {isLoading ? "Signing in..." : "Sign In as Admin"}
                   </Button>
                 </form>

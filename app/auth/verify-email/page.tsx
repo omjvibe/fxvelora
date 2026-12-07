@@ -41,7 +41,7 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md rounded-3xl border-border/80 shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-500">
         <CardHeader className="text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <Mail className="h-8 w-8 text-primary" />
@@ -66,7 +66,7 @@ export default function VerifyEmailPage() {
                 required
               />
             </div>
-            <Button type="submit" variant="outline" className="w-full" disabled={isLoading}>
+            <Button type="submit" variant="outline" className="w-full h-11 rounded-full bento-press" disabled={isLoading}>
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

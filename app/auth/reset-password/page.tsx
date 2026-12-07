@@ -59,8 +59,8 @@ export default function ResetPasswordPage() {
         <div className="absolute inset-0 bg-background/95 backdrop-blur-sm" />
       </div>
 
-      <div className="w-full max-w-md">
-        <Card className="shadow-xl">
+      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <Card className="rounded-3xl border-border/80 shadow-2xl backdrop-blur-xl">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
             <CardDescription>
@@ -113,7 +113,7 @@ export default function ResetPasswordPage() {
                     <span>{error}</span>
                   </div>
                 )}
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full h-11 rounded-full font-semibold bento-press" disabled={isLoading}>
                   {isLoading ? "Updating password..." : "Update Password"}
                 </Button>
               </form>

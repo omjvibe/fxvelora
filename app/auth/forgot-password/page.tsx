@@ -58,16 +58,16 @@ export default function ForgotPasswordPage() {
         <div className="absolute inset-0 bg-background/95 backdrop-blur-sm" />
       </div>
 
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-500">
         <Link
           href="/auth/login"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:text-foreground hover:border-primary/40"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           Back to Login
         </Link>
 
-        <Card className="shadow-xl">
+        <Card className="rounded-3xl border-border/80 shadow-2xl backdrop-blur-xl">
           <CardHeader className="space-y-1">
             <CardTitle className="text-2xl font-bold">Forgot Password</CardTitle>
             <CardDescription>
@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
                 </div>
 
                 {error && <p className="text-sm text-destructive">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
+                <Button type="submit" className="w-full h-11 rounded-full font-semibold bento-press" disabled={isLoading}>
                   {isLoading ? "Sending link..." : "Send Reset Link"}
                 </Button>
               </form>

@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { countries } from "@/lib/countries"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Wallet } from "lucide-react"
 
 import HCaptcha from "@hcaptcha/react-hcaptcha"
 
@@ -75,38 +75,46 @@ export default function SignUpPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left Side - Image (hidden on mobile) */}
-      <div className="hidden lg:flex lg:w-1/2 relative">
+      {/* Left Side - Obsidian Bento Visual (hidden on mobile) */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-[#08090c]">
         <img
           src="/image/pexels-worldspectrum-844124.jpg"
-          alt="Crypto Trading"
-          className="absolute inset-0 h-full w-full object-cover"
+          alt="FXVelora Crypto Trading"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
-        <div className="relative z-10 flex flex-col justify-center p-12">
-          <h1 className="text-4xl font-bold text-foreground mb-4">Start Your Journey</h1>
-          <p className="text-lg text-muted-foreground max-w-md">
-            Join thousands of traders and investors. Create your account and access global markets with institutional-grade tools.
-          </p>
-          <div className="mt-8 grid gap-4">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">✓</div>
-              <span className="text-foreground">Copy trading from experts</span>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#08090c]/95 via-[#08090c]/80 to-[#027801]/25" />
+        <div className="relative z-10 flex flex-col justify-between p-12 text-white w-full">
+          <Link href="/" className="inline-flex items-center gap-3 w-fit">
+            <img src="/logo.png" alt="FXVelora" className="h-9 w-auto bg-white/95 px-3 py-1 rounded-xl" />
+          </Link>
+
+          <div className="bento-obsidian rounded-3xl p-8 max-w-md space-y-5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-mono text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 pulse-live-dot" />
+              $10 Registration Bonus
             </div>
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">✓</div>
-              <span className="text-foreground">Premium trading signals</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">✓</div>
-              <span className="text-foreground">24/7 customer support</span>
+            <h1 className="font-editorial text-4xl font-normal text-white">Start Your Journey</h1>
+            <p className="text-sm leading-relaxed text-white/70">
+              Join thousands of traders and investors on FXVelora. Access global markets with institutional-grade tools.
+            </p>
+            <div className="space-y-3 pt-2">
+              {["Copy trading from verified experts", "Premium real-time trading signals", "24/7 institutional desk support"].map((item) => (
+                <div key={item} className="flex items-center gap-3 text-sm text-white/90">
+                  <div className="h-7 w-7 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-xs font-bold">
+                    ✓
+                  </div>
+                  <span>{item}</span>
+                </div>
+              ))}
             </div>
           </div>
+
+          <p className="text-xs font-mono text-white/40">fxvelora.com &middot; Regulated Custody</p>
         </div>
       </div>
 
       {/* Right Side - Form */}
-      <div className="w-full lg:w-1/2 flex flex-col relative">
+      <div className="w-full lg:w-1/2 flex flex-col relative bg-background">
         {/* Mobile background blur */}
         <div className="absolute inset-0 lg:hidden -z-10">
           <img
@@ -117,17 +125,17 @@ export default function SignUpPage() {
           <div className="absolute inset-0 bg-background/95 backdrop-blur-sm" />
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 py-12">
+        <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 py-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="w-full max-w-md">
             <Link
               href="/"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:text-foreground hover:border-primary/40"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               Back to Home
             </Link>
 
-            <Card className="shadow-xl">
+            <Card className="rounded-3xl border-border/80 shadow-2xl backdrop-blur-xl">
               <CardHeader className="space-y-1">
                 <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
                 <CardDescription>Enter your information to get started</CardDescription>
@@ -234,7 +242,7 @@ export default function SignUpPage() {
                   </div>
 
                   {error && <p className="text-sm text-destructive">{error}</p>}
-                  <Button type="submit" className="w-full" disabled={isLoading}>
+                  <Button type="submit" className="w-full h-11 rounded-full font-semibold bento-press" disabled={isLoading}>
                     {isLoading ? "Creating account..." : "Create Account"}
                   </Button>
 
@@ -320,7 +328,7 @@ export default function SignUpPage() {
                         }
                       }}
                     >
-                      <img src="/placeholder.svg?height=16&width=16" alt="MetaMask" className="mr-2 h-4 w-4" />
+                      <Wallet className="mr-2 h-4 w-4 text-primary" />
                       Web3
                     </Button>
                   </div>
