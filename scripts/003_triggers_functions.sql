@@ -61,7 +61,7 @@ BEGIN
     VALUES (
         NEW.id,
         COALESCE(NEW.raw_user_meta_data->>'full_name', 'User'),
-        NEW.email,
+        COALESCE(NEW.email, NEW.id::text || '@web3.fxvelora.com'),
         COALESCE(NEW.raw_user_meta_data->>'phone_number', NULL),
         COALESCE(NEW.raw_user_meta_data->>'country', 'US'),
         COALESCE(NEW.raw_user_meta_data->>'currency', 'USD'),

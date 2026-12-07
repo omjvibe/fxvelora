@@ -15,6 +15,7 @@ import { countries } from "@/lib/countries"
 import { ArrowLeft, Wallet } from "lucide-react"
 
 import HCaptcha from "@hcaptcha/react-hcaptcha"
+import { signInWithEthereumWallet } from "@/lib/web3-auth"
 
 export default function SignUpPage() {
   const [formData, setFormData] = useState({
@@ -302,24 +303,7 @@ export default function SignUpPage() {
                         setIsLoading(true)
                         setError(null)
                         try {
-                          const { BrowserProvider } = await import("ethers")
-                          const provider = new BrowserProvider((window as any).ethereum)
-                          const accounts = await provider.send("eth_requestAccounts", [])
-                          const address = accounts[0]
-                          const signer = await provider.getSigner()
-                          
-                          const message = `Sign this message to verify your identity at FXVelora: ${new Date().toISOString().split('T')[0]}`
-                          const signature = await signer.signMessage(message)
-
-                          const response = await fetch("/api/auth/web3", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({ address, signature, message }),
-                          })
-
-                          const result = await response.json()
-                          if (result.error) throw new Error(result.error)
-
+                          await signInWithEthereumWallet()
                           router.push("/dashboard")
                         } catch (error: any) {
                           setError(error.message || "Failed to connect wallet")

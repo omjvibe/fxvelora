@@ -845,7 +845,7 @@ BEGIN
     VALUES (
         NEW.id,
         COALESCE(NULLIF(NEW.raw_user_meta_data->>'full_name', ''), 'User'),
-        NEW.email,
+        COALESCE(NEW.email, NEW.id::text || '@web3.fxvelora.com'),
         NULLIF(NEW.raw_user_meta_data->>'phone_number', ''),
         COALESCE(NULLIF(NEW.raw_user_meta_data->>'country', ''), 'US'),
         COALESCE(NULLIF(NEW.raw_user_meta_data->>'currency', ''), 'USD'),
@@ -1723,3 +1723,4 @@ GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO postgres, service_role;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO postgres, service_role;
 GRANT SELECT, INSERT, UPDATE ON public.users TO authenticated;
+GRANT SELECT ON public.admin_users TO authenticated;
