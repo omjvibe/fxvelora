@@ -155,12 +155,12 @@ export function TradesManager({
 
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Trade Management</h1>
-          <p className="mt-1 text-muted-foreground">Monitor, place, and settle trades on behalf of FXVelora users</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Trade Management</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Monitor, place, and settle trades on behalf of FXVelora users</p>
         </div>
-        <Button onClick={() => setIsPlaceOpen(true)}>
+        <Button onClick={() => setIsPlaceOpen(true)} className="w-full sm:w-auto">
           <Plus className="mr-2 h-4 w-4" />
           Place Trade
         </Button>
@@ -171,20 +171,82 @@ export function TradesManager({
           <CardTitle>All Trades ({trades.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
+          {/* Mobile Card List */}
+          <div className="space-y-3 md:hidden">
+            {trades.length === 0 ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">No trades recorded yet.</p>
+            ) : (
+              trades.map((trade) => (
+                <div key={trade.id} className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-foreground truncate">{trade.users?.full_name || "Trader"}</p>
+                      <p className="text-xs text-muted-foreground font-mono mt-0.5">
+                        {trade.symbol} &middot; {trade.trade_type.toUpperCase()} {trade.leverage}x
+                      </p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                        trade.status === "open"
+                          ? "bg-primary/15 text-primary"
+                          : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      {trade.status}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 rounded-xl bg-background/60 p-2.5 text-xs">
+                    <div>
+                      <p className="text-muted-foreground">Amount</p>
+                      <p className="font-semibold text-foreground mt-0.5">${trade.amount}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Entry</p>
+                      <p className="font-medium text-foreground mt-0.5">${trade.entry_price}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-muted-foreground">P/L</p>
+                      <p className={`font-bold mt-0.5 ${trade.profit_loss >= 0 ? "text-accent" : "text-destructive"}`}>
+                        {trade.profit_loss >= 0 ? "+" : ""}${trade.profit_loss}
+                      </p>
+                    </div>
+                  </div>
+
+                  {trade.status === "open" && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => {
+                        setSettlingTrade(trade)
+                        setExitPrice(String(trade.entry_price))
+                        setProfitLoss("0")
+                      }}
+                    >
+                      Close / Settle Trade
+                    </Button>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full min-w-[820px]">
               <thead>
                 <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                  <th className="pb-3 font-medium">User</th>
-                  <th className="pb-3 font-medium">Symbol</th>
-                  <th className="pb-3 font-medium">Type</th>
-                  <th className="pb-3 font-medium">Amount</th>
-                  <th className="pb-3 font-medium">Entry</th>
-                  <th className="pb-3 font-medium">Exit</th>
-                  <th className="pb-3 font-medium">P/L</th>
-                  <th className="pb-3 font-medium">Status</th>
-                  <th className="pb-3 font-medium">Date</th>
-                  <th className="pb-3 font-medium">Action</th>
+                  <th className="pb-3 px-3 font-medium">User</th>
+                  <th className="pb-3 px-3 font-medium">Symbol</th>
+                  <th className="pb-3 px-3 font-medium">Type</th>
+                  <th className="pb-3 px-3 font-medium">Amount</th>
+                  <th className="pb-3 px-3 font-medium">Entry</th>
+                  <th className="pb-3 px-3 font-medium">Exit</th>
+                  <th className="pb-3 px-3 font-medium">P/L</th>
+                  <th className="pb-3 px-3 font-medium">Status</th>
+                  <th className="pb-3 px-3 font-medium">Date</th>
+                  <th className="pb-3 px-3 font-medium">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -197,11 +259,11 @@ export function TradesManager({
                 ) : (
                   trades.map((trade) => (
                     <tr key={trade.id} className="border-b border-border text-sm">
-                      <td className="py-4">
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <p className="font-medium text-foreground">{trade.users?.full_name || "Trader"}</p>
                       </td>
-                      <td className="py-4 font-medium text-foreground">{trade.symbol}</td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 font-medium text-foreground whitespace-nowrap">{trade.symbol}</td>
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-1 text-xs font-medium uppercase ${
                             trade.trade_type === "buy"
@@ -212,15 +274,15 @@ export function TradesManager({
                           {trade.trade_type}
                         </span>
                       </td>
-                      <td className="py-4 text-muted-foreground">${trade.amount}</td>
-                      <td className="py-4 text-muted-foreground">${trade.entry_price}</td>
-                      <td className="py-4 text-muted-foreground">{trade.exit_price ? `$${trade.exit_price}` : "-"}</td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">${trade.amount}</td>
+                      <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">${trade.entry_price}</td>
+                      <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">{trade.exit_price ? `$${trade.exit_price}` : "-"}</td>
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <span className={`font-medium ${trade.profit_loss >= 0 ? "text-accent" : "text-destructive"}`}>
                           {trade.profit_loss >= 0 ? "+" : ""}${trade.profit_loss}
                         </span>
                       </td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-1 text-xs font-medium capitalize ${
                             trade.status === "open"
@@ -231,8 +293,8 @@ export function TradesManager({
                           {trade.status}
                         </span>
                       </td>
-                      <td className="py-4 text-muted-foreground">{new Date(trade.created_at).toLocaleDateString()}</td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">{new Date(trade.created_at).toLocaleDateString()}</td>
+                      <td className="py-4 px-3 whitespace-nowrap">
                         {trade.status === "open" && (
                           <Button
                             size="sm"

@@ -164,14 +164,24 @@ export default function ContactPage() {
             <Card>
               <CardContent className="p-6">
                 <Phone className="h-10 w-10 text-primary" />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">Call Us</h3>
-                <p className="mt-2 text-sm text-muted-foreground">24/7 Priority Trading & Client Support Desk</p>
-                <a
-                  href="tel:+12562867576"
-                  className="mt-2 inline-block font-medium text-foreground hover:text-primary transition-colors"
-                >
-                  +1 (256) 286-7576
-                </a>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">Call &amp; WhatsApp Us</h3>
+                <p className="mt-2 text-sm text-muted-foreground">24/7 Priority Trading &amp; Client Support Desk</p>
+                <div className="mt-2 flex flex-col gap-1">
+                  <a
+                    href="tel:+14255603050"
+                    className="inline-block font-medium text-foreground hover:text-primary transition-colors"
+                  >
+                    +1 (425) 560-3050
+                  </a>
+                  <a
+                    href="https://wa.me/14255603050"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-block text-xs font-medium text-primary hover:underline"
+                  >
+                    Chat on WhatsApp &rarr;
+                  </a>
+                </div>
               </CardContent>
             </Card>
 

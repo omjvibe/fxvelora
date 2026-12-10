@@ -72,17 +72,18 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="min-h-screen bg-background p-4 md:p-8">
       <div className="mx-auto max-w-6xl space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">{userData?.full_name || "User Details"}</h1>
-            <p className="mt-1 text-muted-foreground">{userData?.email}</p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground truncate">{userData?.full_name || "User Details"}</h1>
+            <p className="mt-1 text-sm text-muted-foreground break-all">{userData?.email}</p>
           </div>
-          <div className="flex items-center gap-3">
-            <Button onClick={() => router.back()} variant="outline" className="gap-2">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Button onClick={() => router.back()} variant="outline" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" /> Back to Users
             </Button>
             <Button
               variant="outline"
+              size="sm"
               className="border-red-500/40 text-red-400 hover:bg-red-500/10 gap-2"
               onClick={() => setDeleteDialogOpen(true)}
             >
@@ -92,7 +93,7 @@ export default function UserDetailPage({ params }: { params: Promise<{ id: strin
         </div>
 
         <Tabs defaultValue="details" className="w-full">
-          <TabsList>
+          <TabsList className="flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="details">Details</TabsTrigger>
             <TabsTrigger value="balances">Balances</TabsTrigger>
             <TabsTrigger value="trading">Trading</TabsTrigger>

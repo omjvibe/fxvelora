@@ -34,10 +34,10 @@ export function Navbar() {
           </Link>
 
           <a
-            href="tel:+12562867576"
+            href="tel:+14255603050"
             className="hidden xl:inline-flex items-center text-xs font-mono text-muted-foreground hover:text-foreground transition-colors pl-4 border-l border-border"
           >
-            +1 (256) 286-7576
+            +1 (425) 560-3050
           </a>
         </div>
 

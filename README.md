@@ -52,9 +52,9 @@ A modern, full-stack investment and trading platform built with Next.js 16 and S
 
 3. Set up environment variables (already configured via Supabase integration)
 
-4. Run database migrations:
-   - Navigate to the scripts folder
-   - Execute SQL scripts in order (001, 002, 003, 004)
+4. Set up the database in Supabase:
+   - Run `scripts/unified_setup.sql` in the SQL Editor.
+   - After promoting an admin account, run `scripts/seed_all_data.sql` in the SQL Editor.
 
 5. Start the development server:
    ```bash
@@ -166,7 +166,10 @@ To get FXVelora up and running in a production environment, follow these steps:
    FROM public.users
    WHERE email = 'your-admin-email@example.com';
    ```
-4. You can now access the admin panel at `/admin`.
+4. Open `scripts/seed_all_data.sql`, copy its contents into the SQL Editor, and run it. This seeds the default investment, payment, mining, staking, stock, copy-trading, signal-provider, and Future Markets catalogs and settings. It is safe to rerun.
+5. You can now access the admin panel at `/admin`.
+
+The seed file creates catalog entries, not user-specific investment or transaction history.
 
 ### 4. Authentication Providers & Security
 - **Google Auth**: 

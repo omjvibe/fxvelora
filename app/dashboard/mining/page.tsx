@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Cpu, Zap, TrendingUp, TrendingDown, Wallet, AlertCircle, CheckCircle2, Clock, DollarSign, Server, Calendar } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 
 interface MiningPlan {
   id: string
@@ -72,6 +73,7 @@ interface UserData {
 
 export default function MiningPage() {
   const [plans, setPlans] = useState<MiningPlan[]>([])
+  const [catalogLoadError, setCatalogLoadError] = useState<string | null>(null)
   const [myMining, setMyMining] = useState<UserMining[]>([])
   const [servers, setServers] = useState<MiningServer[]>([])
   const [myRentals, setMyRentals] = useState<UserServerRental[]>([])
@@ -101,12 +103,17 @@ export default function MiningPage() {
 
   const fetchPlans = async () => {
     const supabase = createClient()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("mining_plans")
       .select("*")
       .eq("is_active", true)
       .order("min_amount", { ascending: true })
-    if (data) setPlans(data)
+    if (error) {
+      console.error("Could not load mining plans:", error)
+      setCatalogLoadError(error.message)
+      return
+    }
+    setPlans(data ?? [])
   }
 
   const fetchMyMining = async () => {
@@ -123,12 +130,17 @@ export default function MiningPage() {
 
   const fetchServers = async () => {
     const supabase = createClient()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("mining_servers")
       .select("*")
       .eq("is_active", true)
       .order("monthly_cost", { ascending: true })
-    if (data) setServers(data)
+    if (error) {
+      console.error("Could not load mining servers:", error)
+      setCatalogLoadError((current) => [current, error.message].filter(Boolean).join("; "))
+      return
+    }
+    setServers(data ?? [])
   }
 
   const fetchMyRentals = async () => {
@@ -328,6 +340,10 @@ export default function MiningPage() {
               <p className="text-foreground">Contract activated successfully! Your hardware has been spun up.</p>
             </CardContent>
           </Card>
+        )}
+
+        {catalogLoadError && (
+          <CatalogLoadError resource="mining catalog" message={catalogLoadError} />
         )}
 
         {/* Stats Overview */}

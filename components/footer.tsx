@@ -58,7 +58,7 @@ export function Footer() {
                 <Send className="h-4 w-4" />
               </a>
               <a
-                href="https://wa.me/12562867576"
+                href="https://wa.me/14255603050"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="FXVelora WhatsApp"
@@ -115,8 +115,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="tel:+12562867576" className="hover:text-[#027801] dark:hover:text-emerald-400 transition-colors">
-                  +1 (256) 286-7576
+                <a href="tel:+14255603050" className="hover:text-[#027801] dark:hover:text-emerald-400 transition-colors">
+                  +1 (425) 560-3050
                 </a>
               </li>
               <li className="text-[#027801] dark:text-emerald-400 font-semibold">24/7 Priority Trading Desk</li>

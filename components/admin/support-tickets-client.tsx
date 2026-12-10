@@ -95,16 +95,54 @@ export function SupportTicketsClient({
           <CardTitle>All Tickets ({tickets.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full">
+          {/* Mobile Card List */}
+          <div className="space-y-3 md:hidden">
+            {tickets.length === 0 ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">No support tickets found.</p>
+            ) : (
+              tickets.map((ticket) => (
+                <div key={ticket.id} className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold text-foreground truncate">{ticket.users?.full_name || "User"}</p>
+                      <p className="text-xs text-muted-foreground break-all">{ticket.users?.email}</p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                        ticket.status === "open"
+                          ? "bg-primary/15 text-primary"
+                          : ticket.status === "in_progress"
+                            ? "bg-accent/15 text-accent"
+                            : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      {ticket.status.replace("_", " ")}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-foreground">{ticket.subject}</p>
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span className="capitalize">Priority: {ticket.priority}</span>
+                    <span>{new Date(ticket.created_at).toLocaleDateString()}</span>
+                  </div>
+                  <Button size="sm" variant="outline" className="w-full" onClick={() => openTicketDialog(ticket)}>
+                    View &amp; Respond
+                  </Button>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
+            <table className="w-full min-w-[680px]">
               <thead>
                 <tr className="border-b border-border text-left text-sm text-muted-foreground">
-                  <th className="pb-3 font-medium">User</th>
-                  <th className="pb-3 font-medium">Subject</th>
-                  <th className="pb-3 font-medium">Priority</th>
-                  <th className="pb-3 font-medium">Status</th>
-                  <th className="pb-3 font-medium">Created</th>
-                  <th className="pb-3 font-medium">Actions</th>
+                  <th className="pb-3 px-3 font-medium">User</th>
+                  <th className="pb-3 px-3 font-medium">Subject</th>
+                  <th className="pb-3 px-3 font-medium">Priority</th>
+                  <th className="pb-3 px-3 font-medium">Status</th>
+                  <th className="pb-3 px-3 font-medium">Created</th>
+                  <th className="pb-3 px-3 font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -117,12 +155,12 @@ export function SupportTicketsClient({
                 ) : (
                   tickets.map((ticket) => (
                     <tr key={ticket.id} className="border-b border-border text-sm">
-                      <td className="py-4">
+                      <td className="py-4 px-3">
                         <p className="font-medium text-foreground">{ticket.users?.full_name || "User"}</p>
                         <p className="text-xs text-muted-foreground">{ticket.users?.email}</p>
                       </td>
-                      <td className="py-4 text-foreground">{ticket.subject}</td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 text-foreground">{ticket.subject}</td>
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-1 text-xs font-medium capitalize ${
                             ticket.priority === "urgent"
@@ -135,7 +173,7 @@ export function SupportTicketsClient({
                           {ticket.priority}
                         </span>
                       </td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <span
                           className={`inline-block px-2 py-1 text-xs font-medium capitalize ${
                             ticket.status === "open"
@@ -148,10 +186,10 @@ export function SupportTicketsClient({
                           {ticket.status.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="py-4 text-muted-foreground">
+                      <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">
                         {new Date(ticket.created_at).toLocaleDateString()}
                       </td>
-                      <td className="py-4">
+                      <td className="py-4 px-3 whitespace-nowrap">
                         <Button size="sm" variant="outline" onClick={() => openTicketDialog(ticket)}>
                           View
                         </Button>

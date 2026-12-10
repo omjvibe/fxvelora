@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { TrendingUp, CheckCircle2, Clock, AlertCircle, Wallet } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
@@ -47,6 +48,7 @@ interface UserData {
 export default function InvestmentsPage() {
     const router = useRouter()
     const [plans, setPlans] = useState<InvestmentPlan[]>([])
+    const [plansLoadError, setPlansLoadError] = useState<string | null>(null)
     const [investments, setInvestments] = useState<Investment[]>([])
     const [userData, setUserData] = useState<UserData | null>(null)
     const [selectedPlan, setSelectedPlan] = useState<InvestmentPlan | null>(null)
@@ -64,13 +66,19 @@ export default function InvestmentsPage() {
 
     const fetchPlans = async () => {
         const supabase = createClient()
-        const { data } = await supabase
+        const { data, error } = await supabase
             .from("investment_plans")
             .select("*")
             .eq("is_active", true)
             .order("min_amount", { ascending: true })
 
-        if (data) setPlans(data)
+        if (error) {
+            console.error("Could not load investment plans:", error)
+            setPlansLoadError(error.message)
+            return
+        }
+
+        setPlans(data ?? [])
     }
 
     const fetchInvestments = async () => {
@@ -258,7 +266,9 @@ export default function InvestmentsPage() {
                 {/* Investment Plans */}
                 <div className="space-y-4">
                     <h2 className="text-xl font-semibold text-foreground">Available Plans</h2>
-                    {plans.length > 0 ? (
+                    {plansLoadError ? (
+                        <CatalogLoadError resource="investment plans" message={plansLoadError} />
+                    ) : plans.length > 0 ? (
                         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {plans.map((plan) => (
                                 <Card key={plan.id} className="relative overflow-hidden hover:border-primary transition-colors">

@@ -445,7 +445,7 @@ export default function AdminWithdrawalsPage() {
         </div>
 
         {/* Method filter & Search input */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           {/* Method Tabs */}
           <div className="inline-flex rounded-lg border border-border p-0.5 bg-background text-xs">
             <button
@@ -505,8 +505,90 @@ export default function AdminWithdrawalsPage() {
               No matching withdrawal requests found.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full">
+            <>
+              {/* Mobile Card View */}
+              <div className="space-y-3 p-4 md:hidden">
+                {filteredWithdrawals.map((withdrawal) => {
+                  const dest = parseWithdrawalDestination(withdrawal)
+                  return (
+                    <div
+                      key={withdrawal.id}
+                      className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-3"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold text-foreground truncate">
+                            {withdrawal.users?.full_name || "Unknown"}
+                          </p>
+                          <p className="text-xs text-muted-foreground break-all">
+                            {withdrawal.users?.email || "—"}
+                          </p>
+                        </div>
+                        {getStatusBadge(withdrawal.status)}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 rounded-xl bg-background/60 p-3 text-xs">
+                        <div>
+                          <p className="text-muted-foreground">Amount</p>
+                          <p className="text-sm font-bold text-foreground mt-0.5">
+                            ${Number(withdrawal.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-muted-foreground">Method</p>
+                          <p className="font-semibold text-foreground mt-0.5">
+                            {dest.isBank ? "Bank Wire" : dest.cryptoSymbol || "Crypto"}
+                          </p>
+                        </div>
+                        <div className="col-span-2 pt-1 border-t border-border/50">
+                          <p className="text-muted-foreground">Destination</p>
+                          <p className="font-mono text-foreground break-all mt-0.5">
+                            {dest.isBank
+                              ? `${dest.bank?.bank_name || "Bank Wire"} (${dest.bank?.account_number ? `•••• ${dest.bank.account_number.slice(-4)}` : "Direct Wire"})`
+                              : dest.walletAddress || "—"}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-8 text-xs"
+                          onClick={() => openDetailsDialog(withdrawal)}
+                        >
+                          <Eye className="mr-1.5 h-3.5 w-3.5" /> Details
+                        </Button>
+                        {(withdrawal.status === "pending" || withdrawal.status === "processing") && (
+                          <>
+                            <Button
+                              size="sm"
+                              className="h-8 bg-emerald-600 hover:bg-emerald-500 text-white text-xs"
+                              disabled={actionLoading === withdrawal.id}
+                              onClick={() => handleUpdateStatus(withdrawal, "approved")}
+                            >
+                              Approve
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-8 border-red-500/40 text-red-400 text-xs"
+                              disabled={actionLoading === withdrawal.id}
+                              onClick={() => openRejectDialog(withdrawal)}
+                            >
+                              Reject
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full min-w-[860px]">
                 <thead>
                   <tr className="border-b border-border bg-muted/20 text-left text-xs text-muted-foreground">
                     <th className="py-3 px-4 font-medium">User</th>
@@ -725,7 +807,8 @@ export default function AdminWithdrawalsPage() {
                   })}
                 </tbody>
               </table>
-            </div>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

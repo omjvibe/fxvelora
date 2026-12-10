@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Users, TrendingUp, CheckCircle2, AlertCircle, Wallet, Clock, Copy } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 
 interface CopyExpert {
   id: string
@@ -41,6 +42,7 @@ interface UserData {
 
 export default function CopyTradingPage() {
   const [experts, setExperts] = useState<CopyExpert[]>([])
+  const [expertsLoadError, setExpertsLoadError] = useState<string | null>(null)
   const [subscriptions, setSubscriptions] = useState<CopySubscription[]>([])
   const [userData, setUserData] = useState<UserData | null>(null)
   const [selectedExpert, setSelectedExpert] = useState<CopyExpert | null>(null)
@@ -58,13 +60,19 @@ export default function CopyTradingPage() {
 
   const fetchExperts = async () => {
     const supabase = createClient()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("copy_experts")
       .select("*")
       .eq("is_active", true)
       .order("success_rate", { ascending: false })
 
-    if (data) setExperts(data)
+    if (error) {
+      console.error("Could not load copy-trading experts:", error)
+      setExpertsLoadError(error.message)
+      return
+    }
+
+    setExperts(data ?? [])
   }
 
   const fetchSubscriptions = async () => {
@@ -238,7 +246,9 @@ export default function CopyTradingPage() {
         {/* Available Experts */}
         <div className="space-y-6">
           <h2 className="text-2xl font-bold text-white tracking-tight">Top Traders</h2>
-          {experts.length > 0 ? (
+          {expertsLoadError ? (
+            <CatalogLoadError resource="copy-trading experts" message={expertsLoadError} />
+          ) : experts.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {experts.map((expert) => {
                 const isSubscribed = subscriptions.some(s => s.expert_id === expert.id)

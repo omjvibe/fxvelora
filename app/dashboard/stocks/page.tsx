@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { LineChart, Wallet, AlertCircle, CheckCircle2, TrendingUp, TrendingDown, Layers, Landmark } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 
 interface Stock {
   id: string
@@ -44,6 +45,7 @@ interface UserData {
 
 export default function UserStocksPage() {
   const [stocks, setStocks] = useState<Stock[]>([])
+  const [stocksLoadError, setStocksLoadError] = useState<string | null>(null)
   const [purchases, setPurchases] = useState<UserStockPurchase[]>([])
   const [userData, setUserData] = useState<UserData | null>(null)
   const [selectedStock, setSelectedStock] = useState<Stock | null>(null)
@@ -62,12 +64,17 @@ export default function UserStocksPage() {
 
   const fetchStocks = async () => {
     const supabase = createClient()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("stocks")
       .select("*")
       .eq("is_active", true)
       .order("ticker", { ascending: true })
-    if (data) setStocks(data)
+    if (error) {
+      console.error("Could not load stock listings:", error)
+      setStocksLoadError(error.message)
+      return
+    }
+    setStocks(data ?? [])
   }
 
   const fetchPurchases = async () => {
@@ -340,7 +347,9 @@ export default function UserStocksPage() {
             </div>
           </div>
 
-          {filteredStocks.length > 0 ? (
+          {stocksLoadError ? (
+            <CatalogLoadError resource="stock listings" message={stocksLoadError} />
+          ) : filteredStocks.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredStocks.map((stock) => (
                 <Card key={stock.id} className="border border-border hover:border-primary/50 transition-all duration-300 group bg-card">

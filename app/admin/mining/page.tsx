@@ -398,7 +398,7 @@ export default function AdminMiningPage() {
         </div>
 
         <Tabs defaultValue="plans">
-          <TabsList className="bg-card border border-border">
+          <TabsList className="bg-card border border-border flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="plans">Mining Plans</TabsTrigger>
             <TabsTrigger value="miners">User Miners ({miners.length})</TabsTrigger>
             <TabsTrigger value="servers">Server Inventory</TabsTrigger>

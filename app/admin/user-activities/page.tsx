@@ -165,7 +165,7 @@ export default function AdminUserActivitiesPage() {
         </div>
 
         <Tabs defaultValue="investments">
-          <TabsList className="flex-wrap">
+          <TabsList className="flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="investments">Investments</TabsTrigger>
             <TabsTrigger value="copy">Copy Trading</TabsTrigger>
             <TabsTrigger value="signals">Signals</TabsTrigger>

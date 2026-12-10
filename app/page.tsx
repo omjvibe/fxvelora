@@ -1019,16 +1019,16 @@ export default function HomePage() {
               {
                 title: "Phone Support",
                 desc: "Talk directly to our brokers",
-                contact: "+1 (256) 286-7576",
+                contact: "+1 (425) 560-3050",
                 icon: Phone,
-                action: "tel:+12562867576"
+                action: "tel:+14255603050"
               },
               {
                 title: "WhatsApp Support",
                 desc: "Instant text and audio chat",
-                contact: "+1 (256) 286-7576",
+                contact: "+1 (425) 560-3050",
                 icon: MessageCircle,
-                action: "https://wa.me/12562867576"
+                action: "https://wa.me/14255603050"
               },
               {
                 title: "Telegram Channel",

@@ -890,6 +890,63 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
+CREATE OR REPLACE FUNCTION public.seed_admin_catalogs(owner_uid UUID)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM public.admin_users WHERE id = owner_uid)
+       OR NOT EXISTS (SELECT 1 FROM public.users WHERE id = owner_uid) THEN
+        RETURN;
+    END IF;
+
+    INSERT INTO public.copy_experts (user_id, display_name, bio, total_followers, success_rate, total_profit, is_active, image_url, years_experience, total_trades, min_investment)
+    SELECT owner_uid, seed.display_name, seed.bio, seed.total_followers, seed.success_rate, seed.total_profit, seed.is_active, seed.image_url, seed.years_experience, seed.total_trades, seed.min_investment
+    FROM (VALUES
+        ('Marcus Sterling', 'Former Goldman Sachs quant strategist with 12+ years managing institutional crypto portfolios. Specializes in BTC/ETH swing trading with a proprietary algorithm that captures 78% of major moves.', 4821, 91.40, 2847500.00, true, 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', 12, 8450, 2000),
+        ('Elena Vasquez', 'Certified Market Technician (CMT) and former head of trading at a Dubai-based hedge fund. Focus on forex majors and gold with strict 2:1 reward-to-risk on every trade.', 3156, 87.80, 1923000.00, true, 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', 9, 6200, 2500),
+        ('James Whitfield', 'London-based commodities trader turned crypto whale. Built a $14M portfolio from $50K seed capital over 6 years. Known for catching altcoin breakouts before the crowd.', 6743, 89.20, 4156000.00, true, 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face', 14, 11200, 3000),
+        ('Sophia Chen', 'Ex-Binance trading desk lead. Specializes in high-frequency scalping across 15 pairs with average trade duration under 4 hours. Consistently profitable every month since 2019.', 5289, 93.10, 3521000.00, true, 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face', 8, 15600, 2000),
+        ('Alexander Petrov', 'Russian-born, Singapore-based macro trader. Combines on-chain analytics with traditional TA for long-term position trading. Average hold time: 14 days, average return per trade: 23%.', 2890, 85.60, 1687000.00, true, 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', 11, 3400, 5000)
+    ) AS seed(display_name, bio, total_followers, success_rate, total_profit, is_active, image_url, years_experience, total_trades, min_investment)
+    WHERE NOT EXISTS (
+        SELECT 1 FROM public.copy_experts existing
+        WHERE existing.display_name = seed.display_name
+    );
+
+    INSERT INTO public.signal_providers (user_id, display_name, description, price, success_rate, total_signals, is_active)
+    SELECT owner_uid, seed.display_name, seed.description, seed.price, seed.success_rate, seed.total_signals, seed.is_active
+    FROM (VALUES
+        ('Alpha Signals Pro', 'Premium institutional-grade signals with real-time entry, TP and SL levels. Covers BTC, ETH, major forex pairs and gold. Average 15-20 signals per week.', 2500.00, 94.20, 1847, true),
+        ('Crypto Momentum Lab', 'Momentum-based crypto signals leveraging order flow analysis and whale tracking. Focus on high-probability setups with 3:1 R/R minimum.', 2000.00, 88.50, 2340, true),
+        ('FX Masters Elite', 'Forex-focused signal channel run by ex-JPMorgan traders. Specializing in EUR/USD, GBP/USD, USD/JPY and XAU/USD with detailed trade rationale.', 3000.00, 91.80, 3120, true)
+    ) AS seed(display_name, description, price, success_rate, total_signals, is_active)
+    WHERE NOT EXISTS (
+        SELECT 1 FROM public.signal_providers existing
+        WHERE existing.display_name = seed.display_name
+    );
+END;
+$$;
+REVOKE ALL ON FUNCTION public.seed_admin_catalogs(UUID) FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.seed_admin_catalogs_for_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM public.admin_users WHERE id = NEW.id)
+       AND EXISTS (SELECT 1 FROM public.users WHERE id = NEW.id) THEN
+        PERFORM public.seed_admin_catalogs(NEW.id);
+    END IF;
+    RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.seed_admin_catalogs_for_user() FROM PUBLIC, anon, authenticated;
+
 -- ---------------------------------------------------------
 -- Delete User By Admin (from 022)
 -- ---------------------------------------------------------
@@ -938,6 +995,16 @@ CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXEC
 
 DROP TRIGGER IF EXISTS on_auth_admin_created ON auth.users;
 CREATE TRIGGER on_auth_admin_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_admin();
+
+DROP TRIGGER IF EXISTS seed_admin_catalogs_after_admin_insert ON public.admin_users;
+CREATE TRIGGER seed_admin_catalogs_after_admin_insert
+AFTER INSERT OR UPDATE ON public.admin_users
+FOR EACH ROW EXECUTE FUNCTION public.seed_admin_catalogs_for_user();
+
+DROP TRIGGER IF EXISTS seed_admin_catalogs_after_user_insert ON public.users;
+CREATE TRIGGER seed_admin_catalogs_after_user_insert
+AFTER INSERT ON public.users
+FOR EACH ROW EXECUTE FUNCTION public.seed_admin_catalogs_for_user();
 
 -- =========================================================
 -- 5. ROW LEVEL SECURITY (RLS)
@@ -1387,34 +1454,14 @@ DO $$
 DECLARE
   admin_uid UUID;
 BEGIN
-  SELECT id INTO admin_uid FROM public.admin_users LIMIT 1;
+  SELECT au.id INTO admin_uid
+  FROM public.admin_users au
+  JOIN public.users u ON u.id = au.id
+  ORDER BY au.created_at
+  LIMIT 1;
 
-  -- If no admin exists, try first user
-  IF admin_uid IS NULL THEN
-    SELECT id INTO admin_uid FROM public.users LIMIT 1;
-  END IF;
-
-  -- Only seed if we have a user
   IF admin_uid IS NOT NULL THEN
-
-    -- Copy Trading Experts
-    INSERT INTO public.copy_experts (user_id, display_name, bio, total_followers, success_rate, total_profit, is_active, image_url, years_experience, total_trades, min_investment)
-    VALUES
-      (admin_uid, 'Marcus Sterling', 'Former Goldman Sachs quant strategist with 12+ years managing institutional crypto portfolios. Specializes in BTC/ETH swing trading with a proprietary algorithm that captures 78% of major moves.', 4821, 91.40, 2847500.00, true, 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face', 12, 8450, 2000),
-      (admin_uid, 'Elena Vasquez', 'Certified Market Technician (CMT) and former head of trading at a Dubai-based hedge fund. Focus on forex majors and gold with strict 2:1 reward-to-risk on every trade.', 3156, 87.80, 1923000.00, true, 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&crop=face', 9, 6200, 2500),
-      (admin_uid, 'James Whitfield', 'London-based commodities trader turned crypto whale. Built a $14M portfolio from $50K seed capital over 6 years. Known for catching altcoin breakouts before the crowd.', 6743, 89.20, 4156000.00, true, 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face', 14, 11200, 3000),
-      (admin_uid, 'Sophia Chen', 'Ex-Binance trading desk lead. Specializes in high-frequency scalping across 15 pairs with average trade duration under 4 hours. Consistently profitable every month since 2019.', 5289, 93.10, 3521000.00, true, 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face', 8, 15600, 2000),
-      (admin_uid, 'Alexander Petrov', 'Russian-born, Singapore-based macro trader. Combines on-chain analytics with traditional TA for long-term position trading. Average hold time: 14 days, average return per trade: 23%.', 2890, 85.60, 1687000.00, true, 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face', 11, 3400, 5000)
-    ON CONFLICT DO NOTHING;
-
-    -- Signal Providers (using same admin_uid)
-    INSERT INTO public.signal_providers (user_id, display_name, description, price, success_rate, total_signals, is_active)
-    VALUES
-      (admin_uid, 'Alpha Signals Pro', 'Premium institutional-grade signals with real-time entry, TP and SL levels. Covers BTC, ETH, major forex pairs and gold. Average 15-20 signals per week.', 2500.00, 94.20, 1847, true),
-      (admin_uid, 'Crypto Momentum Lab', 'Momentum-based crypto signals leveraging order flow analysis and whale tracking. Focus on high-probability setups with 3:1 R/R minimum.', 2000.00, 88.50, 2340, true),
-      (admin_uid, 'FX Masters Elite', 'Forex-focused signal channel run by ex-JPMorgan traders. Specializing in EUR/USD, GBP/USD, USD/JPY and XAU/USD with detailed trade rationale.', 3000.00, 91.80, 3120, true)
-    ON CONFLICT DO NOTHING;
-
+    PERFORM public.seed_admin_catalogs(admin_uid);
   END IF;
 END $$;
 
@@ -1722,5 +1769,15 @@ ALTER TABLE public.transactions
 GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
 GRANT ALL ON ALL TABLES IN SCHEMA public TO postgres, service_role;
 GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO postgres, service_role;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON public.users TO authenticated;
 GRANT SELECT ON public.admin_users TO authenticated;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT ON TABLES TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT INSERT, UPDATE, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO authenticated;

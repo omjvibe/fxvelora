@@ -29,6 +29,8 @@ SET role = 'admin'
 WHERE id = 'USER_UUID_HERE';
 ```
 
+After promoting an account, run `scripts/seed_all_data.sql` in the Supabase SQL Editor to populate the default catalogs and settings. It requires an admin account and is safe to rerun.
+
 ---
 
 ## Method 2: During User Registration (Developer / Local seeding)

@@ -252,7 +252,7 @@ export default function AdminStocksPage() {
         </div>
 
         <Tabs defaultValue="stocks">
-          <TabsList className="bg-card border border-border">
+          <TabsList className="bg-card border border-border flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="stocks">Stock Inventory</TabsTrigger>
             <TabsTrigger value="purchases">User Purchases ({purchases.length})</TabsTrigger>
           </TabsList>

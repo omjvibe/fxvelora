@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
         </div>
 
         <Tabs defaultValue="general" className="w-full">
-          <TabsList>
+          <TabsList className="flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="pages">Page Visibility</TabsTrigger>
             <TabsTrigger value="trading">Trading</TabsTrigger>

@@ -139,7 +139,7 @@ export default function AdminUsersPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {(["all", "active", "blocked", "pending"] as const).map((st) => (
                 <Button
                   key={st}
@@ -172,71 +172,142 @@ export default function AdminUsersPage() {
                 No users found matching your criteria.
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
-                      <th className="pb-3 font-medium">Name</th>
-                      <th className="pb-3 font-medium">Email</th>
-                      <th className="pb-3 font-medium">Country</th>
-                      <th className="pb-3 font-medium">Total Balance</th>
-                      <th className="pb-3 font-medium">Status</th>
-                      <th className="pb-3 font-medium text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredUsers.map((u) => {
-                      const totalBalance =
-                        (Number(u.balance_deposit) || 0) +
-                        (Number(u.balance_profit) || 0) +
-                        (Number(u.balance_bonus) || 0)
+              <>
+                {/* Mobile Card List (prevents email/name overlap on narrow screens) */}
+                <div className="space-y-3 md:hidden">
+                  {filteredUsers.map((u) => {
+                    const totalBalance =
+                      (Number(u.balance_deposit) || 0) +
+                      (Number(u.balance_profit) || 0) +
+                      (Number(u.balance_bonus) || 0)
 
-                      return (
-                        <tr key={u.id} className="border-b border-border/40 text-sm hover:bg-muted/20 transition-colors">
-                          <td className="py-4 font-medium text-foreground">
-                            {u.full_name || "Unnamed User"}
-                          </td>
-                          <td className="py-4 text-muted-foreground">{u.email}</td>
-                          <td className="py-4 text-muted-foreground">{u.country || "N/A"}</td>
-                          <td className="py-4 font-bold text-foreground">
-                            ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                          </td>
-                          <td className="py-4">
-                            <Badge
-                              variant="outline"
-                              className={
-                                u.account_status === "active"
-                                  ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
-                                  : u.account_status === "blocked"
-                                    ? "border-red-500/40 text-red-400 bg-red-500/10"
-                                    : "border-amber-500/40 text-amber-400 bg-amber-500/10"
-                              }
-                            >
-                              {u.account_status}
-                            </Badge>
-                          </td>
-                          <td className="py-4 text-right">
-                            <div className="flex items-center justify-end gap-2">
-                              <Button variant="ghost" size="sm" asChild>
-                                <Link href={`/admin/users/${u.id}`}>Manage</Link>
-                              </Button>
-                              <Button
+                    return (
+                      <div
+                        key={u.id}
+                        className="rounded-2xl border border-border/70 bg-muted/20 p-4 space-y-3"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1">
+                            <p className="font-semibold text-foreground truncate">
+                              {u.full_name || "Unnamed User"}
+                            </p>
+                            <p className="text-xs text-muted-foreground break-all mt-0.5">
+                              {u.email}
+                            </p>
+                          </div>
+                          <Badge
+                            variant="outline"
+                            className={
+                              u.account_status === "active"
+                                ? "shrink-0 border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
+                                : u.account_status === "blocked"
+                                  ? "shrink-0 border-red-500/40 text-red-400 bg-red-500/10"
+                                  : "shrink-0 border-amber-500/40 text-amber-400 bg-amber-500/10"
+                            }
+                          >
+                            {u.account_status}
+                          </Badge>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 rounded-xl bg-background/60 p-2.5 text-xs">
+                          <div>
+                            <p className="text-muted-foreground">Country</p>
+                            <p className="font-medium text-foreground mt-0.5">{u.country || "N/A"}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-muted-foreground">Total Balance</p>
+                            <p className="font-bold text-foreground mt-0.5 tabular-nums">
+                              ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <Button variant="outline" size="sm" className="flex-1 rounded-xl" asChild>
+                            <Link href={`/admin/users/${u.id}`}>Manage</Link>
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-8 px-3 rounded-xl border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                            onClick={() => promptDeleteUser(u)}
+                            title="Delete user"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full min-w-[740px]">
+                    <thead>
+                      <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
+                        <th className="pb-3 px-3 font-medium">Name</th>
+                        <th className="pb-3 px-3 font-medium">Email</th>
+                        <th className="pb-3 px-3 font-medium">Country</th>
+                        <th className="pb-3 px-3 font-medium">Total Balance</th>
+                        <th className="pb-3 px-3 font-medium">Status</th>
+                        <th className="pb-3 px-3 font-medium text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredUsers.map((u) => {
+                        const totalBalance =
+                          (Number(u.balance_deposit) || 0) +
+                          (Number(u.balance_profit) || 0) +
+                          (Number(u.balance_bonus) || 0)
+
+                        return (
+                          <tr key={u.id} className="border-b border-border/40 text-sm hover:bg-muted/20 transition-colors">
+                            <td className="py-4 px-3 font-medium text-foreground whitespace-nowrap">
+                              {u.full_name || "Unnamed User"}
+                            </td>
+                            <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">{u.email}</td>
+                            <td className="py-4 px-3 text-muted-foreground whitespace-nowrap">{u.country || "N/A"}</td>
+                            <td className="py-4 px-3 font-bold text-foreground whitespace-nowrap tabular-nums">
+                              ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                            </td>
+                            <td className="py-4 px-3 whitespace-nowrap">
+                              <Badge
                                 variant="outline"
-                                size="sm"
-                                className="h-8 border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300"
-                                onClick={() => promptDeleteUser(u)}
-                                title="Delete user"
+                                className={
+                                  u.account_status === "active"
+                                    ? "border-emerald-500/40 text-emerald-400 bg-emerald-500/10"
+                                    : u.account_status === "blocked"
+                                      ? "border-red-500/40 text-red-400 bg-red-500/10"
+                                      : "border-amber-500/40 text-amber-400 bg-amber-500/10"
+                                }
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </Button>
-                            </div>
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                                {u.account_status}
+                              </Badge>
+                            </td>
+                            <td className="py-4 px-3 text-right whitespace-nowrap">
+                              <div className="flex items-center justify-end gap-2">
+                                <Button variant="ghost" size="sm" asChild>
+                                  <Link href={`/admin/users/${u.id}`}>Manage</Link>
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  className="h-8 border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300"
+                                  onClick={() => promptDeleteUser(u)}
+                                  title="Delete user"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </Button>
+                              </div>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </CardContent>
         </Card>

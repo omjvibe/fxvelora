@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
 import { Coins, TrendingUp, TrendingDown, Wallet, AlertCircle, CheckCircle2, Lock, Clock, DollarSign, Percent } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 
 const TOKEN_COLORS: Record<string, { text: string; bg: string; border: string }> = {
   ETH: { text: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/30" },
@@ -55,6 +56,7 @@ interface UserData {
 
 export default function StakingPage() {
   const [pools, setPools] = useState<StakingPool[]>([])
+  const [poolsLoadError, setPoolsLoadError] = useState<string | null>(null)
   const [myStakes, setMyStakes] = useState<UserStake[]>([])
   const [userData, setUserData] = useState<UserData | null>(null)
   const [selectedPool, setSelectedPool] = useState<StakingPool | null>(null)
@@ -72,12 +74,17 @@ export default function StakingPage() {
 
   const fetchPools = async () => {
     const supabase = createClient()
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("staking_pools")
       .select("*")
       .eq("is_active", true)
       .order("apy_rate", { ascending: false })
-    if (data) setPools(data)
+    if (error) {
+      console.error("Could not load staking pools:", error)
+      setPoolsLoadError(error.message)
+      return
+    }
+    setPools(data ?? [])
   }
 
   const fetchMyStakes = async () => {
@@ -343,7 +350,9 @@ export default function StakingPage() {
         {/* Staking Pools */}
         <div className="space-y-4">
           <h2 className="text-xl font-semibold text-foreground">Available Staking Pools</h2>
-          {pools.length > 0 ? (
+          {poolsLoadError ? (
+            <CatalogLoadError resource="staking pools" message={poolsLoadError} />
+          ) : pools.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {pools.map((pool) => {
                 const color = getTokenColor(pool.token)

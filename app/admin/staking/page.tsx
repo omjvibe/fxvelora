@@ -221,7 +221,7 @@ export default function AdminStakingPage() {
         </div>
 
         <Tabs defaultValue="pools">
-          <TabsList>
+          <TabsList className="flex-wrap h-auto gap-1 w-full sm:w-auto justify-start">
             <TabsTrigger value="pools">Staking Pools</TabsTrigger>
             <TabsTrigger value="stakes">User Stakes ({stakes.length})</TabsTrigger>
           </TabsList>

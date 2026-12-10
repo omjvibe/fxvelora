@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
+import { CatalogLoadError } from "@/components/user/catalog-load-error"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -27,6 +28,7 @@ export default function ClientFutureMarketsPage() {
   const [products, setProducts] = useState<any[]>([])
   const [themes, setThemes] = useState<any[]>([])
   const [userHoldings, setUserHoldings] = useState<any[]>([])
+  const [catalogLoadError, setCatalogLoadError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [selectedTheme, setSelectedTheme] = useState<string>("all")
 
@@ -41,17 +43,23 @@ export default function ClientFutureMarketsPage() {
       const { data: { user } } = await supabase.auth.getUser()
 
       // Fetch Live Products
-      const { data: prods } = await supabase
+      const { data: prods, error: productsError } = await supabase
         .from("investment_products")
         .select("*, investment_themes(name, slug, icon_name)")
         .eq("status", "LIVE")
         .order("created_at", { ascending: false })
 
       // Fetch Themes
-      const { data: thms } = await supabase
+      const { data: thms, error: themesError } = await supabase
         .from("investment_themes")
         .select("*")
         .order("display_order", { ascending: true })
+
+      const catalogError = productsError ?? themesError
+      if (catalogError) {
+        console.error("Could not load Future Markets catalog:", catalogError)
+        setCatalogLoadError(catalogError.message)
+      }
 
       if (user) {
         // Fetch User Active Holdings
@@ -67,7 +75,9 @@ export default function ClientFutureMarketsPage() {
       if (prods) setProducts(prods)
       if (thms) setThemes(thms)
     } catch (err) {
+      const message = err instanceof Error ? err.message : "Unexpected error loading the catalog."
       console.error("Error loading Future Markets catalog:", err)
+      setCatalogLoadError(message)
     } finally {
       setLoading(false)
     }
@@ -220,6 +230,8 @@ export default function ClientFutureMarketsPage() {
           <div className="flex items-center justify-center p-12 text-muted-foreground">
             <Loader2 className="h-6 w-6 animate-spin mr-2" /> Loading Products...
           </div>
+        ) : catalogLoadError ? (
+          <CatalogLoadError resource="Future Markets catalog" message={catalogLoadError} />
         ) : filteredProducts.length === 0 ? (
           <Card className="p-8 text-center border-dashed">
             <p className="text-muted-foreground text-sm">No live products currently available for this theme.</p>

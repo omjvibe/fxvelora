@@ -28,6 +28,7 @@ import {
   ChevronDown,
   Sun,
   Moon,
+  Mail,
   type LucideIcon,
 } from "lucide-react"
 import { useState, useEffect } from "react"
@@ -87,6 +88,7 @@ export function AdminNav() {
     },
     { href: "/admin/user-activities", label: "User Activities", icon: Activity },
     { href: "/admin/kyc", label: "KYC", icon: Shield },
+    { href: "/admin/mail", label: "Email Center", icon: Mail },
     { href: "/admin/support", label: "Support", icon: MessageSquare },
     { href: "/admin/blog", label: "Blog", icon: FileText },
     { href: "/admin/settings", label: "Settings", icon: Settings },
